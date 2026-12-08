@@ -1051,6 +1051,16 @@ html .timeline-dot.on{background:#c4372f;border-color:#c4372f;box-shadow:0 0 0 5
 }
 @media(max-width:620px){.timeline{padding-left:24px}.timeline::before,.timeline-fill{left:5px}.timeline-dot{left:0}}
 @media(prefers-reduced-motion:reduce){.timeline-dot{transition:none}}
+
+/* Hero bertahap + sorot kursor */
+@media(prefers-reduced-motion:no-preference){
+ @keyframes heroIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+ .hero .eyebrow,.hero h1,.hero-copy,.hero-actions{animation:heroIn .8s cubic-bezier(.2,.7,.2,1) backwards}
+ .hero h1{animation-delay:.12s}.hero-copy{animation-delay:.26s}.hero-actions{animation-delay:.4s}
+}
+.skill-card,.project-card{position:relative;overflow:hidden}
+.spot{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(240px circle at var(--x,50%) var(--y,50%),rgba(196,55,47,.2),transparent 70%)}
+.skill-card:hover>.spot,.project-card:hover>.spot{opacity:1}
 </style>
 </head>
 <body>
@@ -1401,6 +1411,72 @@ html .timeline-dot.on{background:#c4372f;border-color:#c4372f;box-shadow:0 0 0 5
   addEventListener('resize',request);
   addEventListener('load',request);
   update();
+})();
+</script>
+
+<script>
+(function(){
+  if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+    document.querySelectorAll('.skill-card,.project-card').forEach(card=>{
+      const spot=document.createElement('i'); spot.className='spot'; spot.setAttribute('aria-hidden','true'); card.appendChild(spot);
+      card.addEventListener('pointermove',e=>{
+        const r=card.getBoundingClientRect();
+        card.style.setProperty('--x',(e.clientX-r.left)+'px');
+        card.style.setProperty('--y',(e.clientY-r.top)+'px');
+      });
+    });
+  }
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)) return;
+  const io=new IntersectionObserver(entries=>entries.forEach(entry=>{
+    if(!entry.isIntersecting) return;
+    io.unobserve(entry.target);
+    const el=entry.target, text=el.textContent, end=parseInt(text,10), suffix=text.replace(/[0-9]/g,'');
+    let start=null;
+    requestAnimationFrame(function step(t){
+      start=start||t;
+      const p=Math.min(1,(t-start)/1200);
+      el.textContent=Math.round(end*(1-Math.pow(1-p,3)))+suffix;
+      if(p<1) requestAnimationFrame(step);
+    });
+  }),{threshold:.6});
+  document.querySelectorAll('.metric strong').forEach(el=>io.observe(el));
+})();
+</script>
+
+<script>
+/* Jejak coretan merah di kursor */
+(function(){
+  if(!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const LIFE=380; /* umur coretan (ms): makin besar makin panjang */
+  const c=document.createElement('canvas'); c.setAttribute('aria-hidden','true');
+  c.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:9999';
+  document.body.appendChild(c);
+  const ctx=c.getContext('2d'); let pts=[], running=false;
+  function size(){
+    const d=window.devicePixelRatio||1;
+    c.width=innerWidth*d; c.height=innerHeight*d; ctx.setTransform(d,0,0,d,0,0);
+  }
+  function draw(){
+    const now=performance.now();
+    pts=pts.filter(p=>now-p.t<LIFE);
+    ctx.clearRect(0,0,innerWidth,innerHeight);
+    ctx.lineCap='round';
+    for(let i=1;i<pts.length;i++){
+      const a=pts[i-1], b=pts[i], k=1-(now-b.t)/LIFE;
+      ctx.strokeStyle='rgba(214,58,48,'+(k*.85)+')';
+      ctx.lineWidth=.5+k*3.5;
+      ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+    }
+    running=pts.length>0;
+    if(running) requestAnimationFrame(draw);
+  }
+  addEventListener('pointermove',e=>{
+    if(e.pointerType!=='mouse') return;
+    pts.push({x:e.clientX,y:e.clientY,t:performance.now()});
+    if(!running){running=true;requestAnimationFrame(draw);}
+  },{passive:true});
+  addEventListener('resize',size);
+  size();
 })();
 </script>
 
