@@ -1033,6 +1033,24 @@ html[data-theme="dark"] .contact a.contact-item:hover{
   border-color:rgba(255,255,255,.3);
 }
 
+
+/* Timeline sticky, progres scroll, menu aktif */
+html,body{overflow-x:clip}
+.scroll-progress{position:absolute;left:0;bottom:-1px;width:100%;height:2px;background:#c4372f;transform:scaleX(0);transform-origin:left;pointer-events:none}
+.nav-links>a.is-active{color:#e0554c}
+.timeline{position:relative;padding-left:34px}
+.timeline::before,.timeline-fill{content:"";position:absolute;left:7px;top:0;bottom:0;width:2px;background:rgba(128,128,128,.25)}
+.timeline-fill{background:#c4372f;transform:scaleY(0);transform-origin:top}
+.timeline-dot{position:absolute;left:2px;width:12px;height:12px;box-sizing:border-box;border-radius:50%;border:2px solid #777;background:#121417;transition:background .35s,border-color .35s,box-shadow .35s}
+html[data-theme="light"] .timeline-dot{background:#fff}
+html .timeline-dot.on{background:#c4372f;border-color:#c4372f;box-shadow:0 0 0 5px rgba(196,55,47,.18)}
+@media(min-width:1081px){
+  #experience>.container{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.6fr);gap:56px;align-items:start}
+  .exp-intro{position:sticky;top:130px}
+  .exp-intro h2{font-size:40px}
+}
+@media(max-width:620px){.timeline{padding-left:24px}.timeline::before,.timeline-fill{left:5px}.timeline-dot{left:0}}
+@media(prefers-reduced-motion:reduce){.timeline-dot{transition:none}}
 </style>
 </head>
 <body>
@@ -1050,7 +1068,7 @@ html[data-theme="dark"] .contact a.contact-item:hover{
 <main id="top">
 <section class="hero"><div class="container hero-grid"><div>
 <div class="eyebrow">WordPress Developer · Surabaya, Indonesia</div><h1>Building websites that are <span>fast, secure,</span> and easy to maintain.</h1><p class="hero-copy">Web Developer with more than 5 years of experience in WordPress development, cPanel/WHM server management, web hosting, custom themes & plugins, performance optimization, technical SEO, and website security.</p>
-<div class="hero-actions"><a class="btn btn-primary" href="#portfolio">View Portfolio</a><a class="btn btn-secondary" href="../assets/CV-Alif-Altobelli-EN.pdf" target="_blank">Download CV</a><a class="btn btn-secondary" href="https://github.com/alifaltobelli" target="_blank" rel="noreferrer">GitHub</a></div>
+<div class="hero-actions"><a class="btn btn-primary" href="#portfolio">View Portfolio</a><a class="btn btn-secondary" href="../assets/CV-Alif-Altobelli.pdf" target="_blank">Download CV</a><a class="btn btn-secondary" href="https://github.com/alifaltobelli" target="_blank" rel="noreferrer">GitHub</a></div>
 </div><div class="portrait-wrap">
 <div class="acrylic-stage" aria-hidden="true">
   <div class="acrylic-orb orb-a"></div>
@@ -1072,7 +1090,7 @@ html[data-theme="dark"] .contact a.contact-item:hover{
 
 <section id="about"><div class="container"><div class="section-kicker">About</div><h2>A developer comfortable working from the interface to the server.</h2><div class="about-grid"><div class="about-card"><p>I focus on developing and maintaining WordPress websites for e-commerce, property, and corporate profile needs. My experience includes custom themes & plugins, WooCommerce, Elementor, cPanel/WHM, DNS & SSL, website migration, technical SEO, performance optimization, and website security.</p></div><div class="metrics"><div class="metric"><strong>5+</strong><span>Years of experience</span></div><div class="metric"><strong>3</strong><span>Core areas: Web, Server, SEO</span></div><div class="metric"><strong>8</strong><span>Active portfolio</span></div></div></div></div></section>
 
-<section id="experience"><div class="container"><div class="section-kicker">Experience</div><h2>Work experience</h2><p class="section-intro">Professional experience in WordPress development, web development, website administration, server hosting, and design.</p><div class="timeline"><article class="experience-card"><div class="job-head"><div><h3>Indovisual Group (PT Indovisual Presentatama)</h3><div class="job-role">Web Master Staff</div></div><div class="job-date">Nov 2026 – Present</div></div></article><article class="experience-card"><div class="job-head"><div><h3>Digital Place Vision Pte Ltd</h3><div class="job-role">WordPress Developer | Web Developer</div></div><div class="job-date">May 2026 – Nov 2026</div></div><ul><li>Built a web-based photo booth for Alfamart.</li><li>Managed and developed Digitalplace.ai using WordPress and Elementor.</li><li>Built and maintained custom plugins, custom post types, templates, permalinks, and internal website features.</li><li>Managed hosting, cPanel/WHM, PHP, SSL, automated Google Drive backups, and server/WordPress troubleshooting.</li><li>Managed multilingual content, technical SEO, performance optimization, security, and routine website maintenance.</li><li>Documented website architecture, admin workflows, backups, updates, and custom configurations for operational use.</li></ul></article><article class="experience-card"><div class="job-head"><div><h3>PT SBG Solusi Bisnis</h3><div class="job-role">Website Administrator – WordPress (Part Time)</div></div><div class="job-date">Mar 2026 – May 2026</div></div><ul><li>WordPress and plugin installation, upgrades, support, and maintenance.</li><li>Daily maintenance including backups, spam monitoring, and login attack reporting.</li><li>Maintaining plugin compatibility and website security.</li><li>Managing SEO, content, analytics, and loading performance.</li><li>Optimizing image assets including JPEG-to-WebP conversion.</li></ul></article><article class="experience-card"><div class="job-head"><div><h3>PT Jasaweb Indonesia</h3><div class="job-role">WordPress Developer | Web Developer</div></div><div class="job-date">Oct 2021 – Apr 2026</div></div><ul><li>Developing and maintaining websites using WordPress, WooCommerce, Shopify, and PHP.</li><li>Building and customizing WordPress themes and plugins, including Connect ERP integration.</li><li>Managing hosting through cPanel: domains, email, FTP, databases, and server configuration.</li><li>Handling performance, SEO, security, SSL, mixed content, troubleshooting, bug fixes, and server-to-server migrations.</li><li>Collaborating with designers through Figma and using Git/GitHub for version control.</li></ul></article><article class="experience-card"><div class="job-head"><div><h3>PT IGB Media</h3><div class="job-role">Graphic Designer</div></div><div class="job-date">Jun 2021 – Oct 2021</div></div><ul><li>Creating visual content and graphic design materials for company needs.</li><li>Developing design skills that complement web development and UI.</li></ul></article></div></div></section>
+<section id="experience"><div class="container"><div class="exp-intro"><div class="section-kicker">Experience</div><h2>Work experience</h2><p class="section-intro">Professional experience in WordPress development, web development, website administration, server hosting, and design.</p></div><div class="timeline"><article class="experience-card"><div class="job-head"><div><h3>Indovisual Group (PT Indovisual Presentatama)</h3><div class="job-role">Web Master Staff</div></div><div class="job-date">Nov 2026 – Present</div></div><ul><li>Developing and maintaining websites using WordPress, WooCommerce, Shopify, and PHP.</li><li>Building and customizing WordPress themes and plugins.</li><li>Managing hosting through cPanel: domains, email, FTP, databases, and server configuration.</li><li>Handling performance, SEO, security, SSL, mixed content, troubleshooting, bug fixes, and server-to-server migrations.</li><li>Collaborating with designers through Figma and using Git/GitHub for version control.</li></ul></article><article class="experience-card"><div class="job-head"><div><h3>Digital Place Vision Pte Ltd</h3><div class="job-role">WordPress Developer | Web Developer</div></div><div class="job-date">May 2026 – Nov 2026</div></div><ul><li>Built a web-based photo booth for Alfamart.</li><li>Managed and developed Digitalplace.ai using WordPress and Elementor.</li><li>Built and maintained custom plugins, custom post types, templates, permalinks, and internal website features.</li><li>Managed hosting, cPanel/WHM, PHP, SSL, automated Google Drive backups, and server/WordPress troubleshooting.</li><li>Managed multilingual content, technical SEO, performance optimization, security, and routine website maintenance.</li><li>Documented website architecture, admin workflows, backups, updates, and custom configurations for operational use.</li></ul></article><article class="experience-card"><div class="job-head"><div><h3>PT SBG Solusi Bisnis</h3><div class="job-role">Website Administrator – WordPress (Part Time)</div></div><div class="job-date">Mar 2026 – May 2026</div></div><ul><li>WordPress and plugin installation, upgrades, support, and maintenance.</li><li>Daily maintenance including backups, spam monitoring, and login attack reporting.</li><li>Maintaining plugin compatibility and website security.</li><li>Managing SEO, content, analytics, and loading performance.</li><li>Optimizing image assets including JPEG-to-WebP conversion.</li></ul></article><article class="experience-card"><div class="job-head"><div><h3>PT Jasaweb Indonesia</h3><div class="job-role">WordPress Developer | Web Developer</div></div><div class="job-date">Oct 2021 – Apr 2026</div></div><ul><li>Developing and maintaining websites using WordPress, WooCommerce, Shopify, and PHP.</li><li>Building and customizing WordPress themes and plugins, including Connect ERP integration.</li><li>Managing hosting through cPanel: domains, email, FTP, databases, and server configuration.</li><li>Handling performance, SEO, security, SSL, mixed content, troubleshooting, bug fixes, and server-to-server migrations.</li><li>Collaborating with designers through Figma and using Git/GitHub for version control.</li></ul></article><article class="experience-card"><div class="job-head"><div><h3>PT IGB Media</h3><div class="job-role">Graphic Designer</div></div><div class="job-date">Jun 2021 – Oct 2021</div></div><ul><li>Creating visual content and graphic design materials for company needs.</li><li>Developing design skills that complement web development and UI.</li></ul></article></div></div></section>
 
 <section id="skills"><div class="container"><div class="section-kicker">Technical Skills</div><h2>Stack and tools</h2><div class="skills-grid"><div class="skill-card"><h3>CMS & E-commerce</h3><div class="tags"><span class=tag>WordPress</span><span class=tag>WooCommerce</span><span class=tag>Shopify</span><span class=tag>Elementor</span><span class=tag>Gutenberg</span></div></div><div class="skill-card"><h3>Languages</h3><div class="tags"><span class=tag>PHP</span><span class=tag>HTML5</span><span class=tag>CSS3</span><span class=tag>JavaScript</span><span class=tag>MySQL</span></div></div><div class="skill-card"><h3>WordPress Development</h3><div class="tags"><span class=tag>Custom Themes</span><span class=tag>Custom Plugins</span><span class=tag>ACF</span><span class=tag>REST API</span><span class=tag>Connect ERP</span></div></div><div class="skill-card"><h3>Server & Hosting</h3><div class="tags"><span class=tag>cPanel</span><span class=tag>WHM</span><span class=tag>Hostinger</span><span class=tag>VPS</span><span class=tag>SSH</span><span class=tag>Linux CLI</span></div></div><div class="skill-card"><h3>DNS, SSL & Security</h3><div class="tags"><span class=tag>A / CNAME / MX / TXT</span><span class=tag>SPF / DKIM</span><span class=tag>AutoSSL</span><span class=tag>Let's Encrypt</span><span class=tag>Wordfence</span><span class=tag>Malware Removal</span></div></div><div class="skill-card"><h3>Performance & Tools</h3><div class="tags"><span class=tag>WP Rocket</span><span class=tag>LiteSpeed Cache</span><span class=tag>GTmetrix</span><span class=tag>PageSpeed</span><span class=tag>Rank Math</span><span class=tag>Git</span><span class=tag>GitHub</span><span class=tag>Figma</span><span class=tag>phpMyAdmin</span><span class=tag>FileZilla</span></div></div></div></div></section>
 
@@ -1342,6 +1360,47 @@ html[data-theme="dark"] .contact a.contact-item:hover{
   hero.addEventListener('pointermove', move);
   hero.addEventListener('pointerleave', () => { tx = 0; ty = 0; });
   frame();
+})();
+</script>
+
+<script>
+(function(){
+  const nav=document.querySelector('nav'), tl=document.querySelector('.timeline');
+  if(!nav||!tl) return;
+  const bar=document.createElement('span'); bar.className='scroll-progress'; nav.appendChild(bar);
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fill=document.createElement('span'); fill.className='timeline-fill';
+  const items=[...tl.querySelectorAll('.experience-card')].map(card=>{
+    const dot=document.createElement('span'); dot.className='timeline-dot'; tl.appendChild(dot);
+    return {card,dot};
+  });
+  tl.appendChild(fill); items.forEach(i=>tl.appendChild(i.dot));
+  const links=[...document.querySelectorAll('.nav-links>a[href^="#"]')];
+  let waiting=false;
+  function update(){
+    waiting=false;
+    const max=document.documentElement.scrollHeight-innerHeight;
+    bar.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')';
+    const mark=innerHeight*.6, top=tl.getBoundingClientRect().top;
+    const p=reduced?1:Math.max(0,Math.min(1,(mark-top)/tl.offsetHeight));
+    fill.style.transform='scaleY('+p+')';
+    items.forEach(({card,dot})=>{
+      dot.style.top=(card.offsetTop+34)+'px';
+      dot.classList.toggle('on',reduced||p*tl.offsetHeight>=card.offsetTop+34);
+    });
+    let current=null;
+    links.forEach(a=>{
+      const s=document.querySelector(a.getAttribute('href'));
+      if(s&&s.getBoundingClientRect().top<=innerHeight*.4) current=a;
+    });
+    if(max>0&&scrollY>=max-4) current=links[links.length-1];
+    links.forEach(a=>a.classList.toggle('is-active',a===current));
+  }
+  function request(){ if(!waiting){waiting=true;requestAnimationFrame(update);} }
+  addEventListener('scroll',request,{passive:true});
+  addEventListener('resize',request);
+  addEventListener('load',request);
+  update();
 })();
 </script>
 
