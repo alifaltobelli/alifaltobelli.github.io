@@ -1023,6 +1023,16 @@ html:not([data-theme="light"]) .contact .contact-item strong{
   color: var(--text) !important;
 }
 
+/* Dark mode: kotak kontak jadi gelap agar teks putih terbaca */
+html[data-theme="dark"] .contact .contact-item{
+  background:rgba(255,255,255,.06);
+  border-color:rgba(255,255,255,.16);
+}
+html[data-theme="dark"] .contact a.contact-item:hover{
+  background:rgba(255,255,255,.11);
+  border-color:rgba(255,255,255,.3);
+}
+
 </style>
 </head>
 <body>
